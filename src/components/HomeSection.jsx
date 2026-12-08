@@ -1,7 +1,10 @@
 import React from 'react';
 import faceImage from '../assets/headshot.png'; // Import your face image
-import resumepdf from '../assets/edwin_chacko_ml.pdf'; // Import your resume pdf
-import { FaGithub, FaLinkedin, FaAt, FaScroll } from 'react-icons/fa'; // Import icons
+// Resume is commented out until I'm comfortable putting my resume out.
+// To restore it: uncomment this import, add FaScroll back to the react-icons/fa
+// import below, and uncomment the Resume link in the social links.
+// import resumepdf from '../assets/edwin_chacko_ml.pdf';
+import { FaGithub, FaLinkedin, FaAt } from 'react-icons/fa'; // Import icons
 import { SiAmazonaws, SiDatabricks, SiMicrosoftazure } from 'react-icons/si';
 import torchLogo from '../assets/torch.png'; 
 import cLogo from '../assets/C.png'; 
@@ -39,15 +42,19 @@ function HomeSection() {
         <div className="col-md-6 scroll-fade">
         <h1><span className="typing-animation">Hi, I'm Edwin Chacko.</span></h1>
           <p className='bio-text'>
-          I'm a UofT Engineering Science student building ML systems for medical AI,
-          scientific discovery, and LLM reasoning.
+          I build and evaluate production ML systems: document AI for medical-imaging
+          referrals at PocketHealth. Alongside work, I'm writing a thesis on physics-informed
+          neural networks for geothermal systems and building SonoVision, which turns 2D
+          ultrasound into labelled 3D organ models. Previously, I published scientific-ML
+          research at McMaster's ChemAI Lab.
           </p>
           <div className="button-and-icons">
             <div className="social-links">
               <a href="https://github.com/EdwinChacko75" className="social-link" data-tooltip="Github" target="_blank" rel="noopener noreferrer"><FaGithub /><span>Github</span></a>
               <a href="https://www.linkedin.com/in/edwin-chacko/" className="social-link" data-tooltip="LinkedIn" target="_blank" rel="noopener noreferrer"><FaLinkedin /><span>LinkedIn</span></a>
               <a href="mailto:edwin.chacko@mail.utoronto.ca" className="social-link" data-tooltip="edwin.chacko@mail.utoronto.ca"><FaAt /><span>Contact</span></a>
-              <a href={resumepdf} className="social-link" data-tooltip="Resume" target="_blank" rel="noopener noreferrer"><FaScroll /><span>Resume</span></a>
+              {/* Resume button commented out until I'm comfortable putting my resume out. */}
+              {/* <a href={resumepdf} className="social-link" data-tooltip="Resume" target="_blank" rel="noopener noreferrer"><FaScroll /><span>Resume</span></a> */}
             </div>
           </div>
         </div>

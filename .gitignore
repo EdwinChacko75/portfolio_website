@@ -1,3 +1,13 @@
 node_modules/
 build/
 server.js
+
+# Local notes: never commit
+/coursework.md
+/pockethealth.md
+/research.md
+/thesis.md
+/capstone.md
+
+# Resume source: kept local until the resume is ready to publish
+/resume/

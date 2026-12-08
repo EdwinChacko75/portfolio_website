@@ -3,39 +3,57 @@ import {
   SiAmazonaws,
   SiCplusplus,
   SiDatabricks,
+  SiDbt,
   SiDocker,
   SiMicrosoftazure,
-  SiNumpy,
   SiNvidia,
+  SiOnnx,
   SiPostgresql,
   SiPython,
   SiPytorch,
+  SiTemporal,
   SiTensorflow,
+  SiTerraform,
 } from 'react-icons/si';
 
 const coreSkills = [
   { name: 'Python', Icon: SiPython },
   { name: 'PyTorch', Icon: SiPytorch },
   { name: 'TensorFlow', Icon: SiTensorflow },
-  { name: 'CUDA', Icon: SiNvidia },
-  { name: 'C++', Icon: SiCplusplus },
   { name: 'SQL', Icon: SiPostgresql },
-  { name: 'NumPy', Icon: SiNumpy },
-  { name: 'Docker', Icon: SiDocker },
   { name: 'AWS', Icon: SiAmazonaws },
-  { name: 'Azure', Icon: SiMicrosoftazure },
   { name: 'Databricks', Icon: SiDatabricks },
+  { name: 'Azure', Icon: SiMicrosoftazure },
+  { name: 'dbt', Icon: SiDbt },
+  { name: 'Terraform', Icon: SiTerraform },
+  { name: 'Temporal', Icon: SiTemporal },
+  { name: 'ONNX', Icon: SiOnnx },
+  { name: 'Docker', Icon: SiDocker },
+  { name: 'C++', Icon: SiCplusplus },
+  { name: 'CUDA', Icon: SiNvidia },
 ];
 
 const focusAreas = [
-  'LLM reasoning',
-  'RLHF',
+  'Document AI',
+  'LLM extraction',
+  'LLM evaluation',
   'RAG',
+  'Conformal prediction',
+  'Medical imaging',
+  'Multimodal ML',
   'Scientific ML',
-  'Computer vision',
   'Representation learning',
-  'Medical document AI',
-  'Evaluation',
+  'Physics-informed ML',
+  'RLHF',
+];
+
+const tools = [
+  'LightGBM',
+  'nnU-Net',
+  'MONAI',
+  'Hugging Face',
+  'AWS Textract',
+  'Amazon Bedrock',
   'Hydra',
   'PyTorch Lightning',
 ];
@@ -56,20 +74,30 @@ function AboutSection() {
           <span className="focus-area-pill" key={area}>{area}</span>
         ))}
       </div>
+      <div className="focus-area-list focus-area-list--tools scroll-fade" aria-label="Tools">
+        {tools.map(tool => (
+          <span className="focus-area-pill" key={tool}>{tool}</span>
+        ))}
+      </div>
 
       <h3 className="publications-heading scroll-fade">Publications</h3>
       <div className="row mb-4 scroll-fade">
         <div className="col-md-12">
           <div className="publications-list">
             <p>
-              <strong>[1] Chacko</strong>, Sondhi, et al. "Spectro: A Multi-modal Approach for Molecule
-              Elucidation Using IR and NMR Data." AI4Mat-NeurIPS 2024. December 2024.
+              <strong>[1] Chacko*</strong>, Sondhi*, et al. "Spectro: A Multi-modal Approach for Molecule
+              Elucidation Using IR and NMR Data." AI4Mat Workshop, NeurIPS 2024. (*equal contribution)
               {' '}<a href="https://doi.org/10.26434/chemrxiv-2024-37v2j" target="_blank" rel="noopener noreferrer">DOI</a>
             </p>
             <p>
-              <strong>[2]</strong> Sondhi, <strong>Chacko</strong>, et al. "j-IR-vis: Vision model for
-              Infrared spectroscopy embeddings." ChemRxiv preprint. December 2025.
-              {' '}<a href="https://doi.org/10.26434/chemrxiv-2025-d0j2v" target="_blank" rel="noopener noreferrer">DOI</a>
+              <strong>[2]</strong> Sondhi, <strong>Chacko</strong>, Vargas-Hernández. "j-IR-vis: Vision model for
+              infrared spectroscopy embeddings." <em>The Journal of Chemical Physics</em> 165(9), 094121 (2026).
+              {' '}<a href="https://doi.org/10.1063/5.0316092" target="_blank" rel="noopener noreferrer">DOI</a>
+            </p>
+            <p>
+              <strong>[3]</strong> Sondhi, <strong>Chacko</strong>, Vargas-Hernández. "RetroMol: Knowledge Distillation
+              of Energy-Based Retrosynthesis Models." AI4Mat Workshop, NeurIPS 2026 (accepted). ChemRxiv preprint, October 2026.
+              {' '}<a href="https://doi.org/10.26434/chemrxiv.15010571/v1" target="_blank" rel="noopener noreferrer">DOI</a>
             </p>
           </div>
         </div>

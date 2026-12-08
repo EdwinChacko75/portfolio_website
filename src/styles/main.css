@@ -155,6 +155,11 @@ body, html {
   transition-delay: 0.24s;
 }
 
+.timeline-item.scroll-fade:nth-child(5),
+.project-grid-item.scroll-fade:nth-child(5) {
+  transition-delay: 0.32s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .scroll-fade {
     opacity: 1;
@@ -297,6 +302,20 @@ body, html {
   color: var(--text-primary);
 }
 
+.timeline-highlights {
+  margin: 0 0 15px;
+  padding-left: 1.2rem;
+  color: var(--text-primary);
+}
+
+.timeline-highlights li {
+  margin-bottom: 0.4rem;
+}
+
+.timeline-highlights strong {
+  color: var(--black);
+}
+
 /* Navbar Styles */
 .navbar-brand {
   font-size: 1.5rem;
@@ -329,7 +348,8 @@ body, html {
   --project-columns: 2;
 }
 
-.projects-grid--count-3 {
+.projects-grid--count-3,
+.projects-grid--count-4 {
   grid-template-columns: repeat(2, minmax(min(100%, 320px), 390px));
 }
 
@@ -337,6 +357,34 @@ body, html {
   grid-column: 1 / -1;
   justify-self: center;
   width: min(100%, 390px);
+}
+
+/* Five cards: three on the first row, two centred on the second. */
+.projects-grid--count-5 {
+  grid-template-columns: repeat(6, minmax(0, 172px));
+}
+
+.projects-grid--count-5 .project-grid-item {
+  grid-column: span 2;
+}
+
+.projects-grid--count-5 .project-grid-item:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+
+/* Narrower screens: two per row, the fifth centred. */
+@media (max-width: 1199px) {
+  .projects-grid--count-5 {
+    grid-template-columns: repeat(4, minmax(0, 172px));
+  }
+
+  .projects-grid--count-5 .project-grid-item:nth-child(4) {
+    grid-column: span 2;
+  }
+
+  .projects-grid--count-5 .project-grid-item:nth-child(5) {
+    grid-column: 2 / span 2;
+  }
 }
 
 .project-card:hover {
@@ -778,6 +826,10 @@ body, html {
   z-index: 1;
 }
 
+.focus-area-list--tools {
+  margin-top: 0.6rem;
+}
+
 .focus-area-pill {
   border: 1px solid var(--accent-primary);
   border-radius: 8px;
@@ -819,9 +871,17 @@ body, html {
   .projects-grid,
   .projects-grid--count-1,
   .projects-grid--count-2,
-  .projects-grid--count-3 {
+  .projects-grid--count-3,
+  .projects-grid--count-4,
+  .projects-grid--count-5 {
     grid-template-columns: minmax(0, 1fr);
     min-height: 0;
+  }
+
+  .projects-grid--count-5 .project-grid-item,
+  .projects-grid--count-5 .project-grid-item:nth-child(4),
+  .projects-grid--count-5 .project-grid-item:nth-child(5) {
+    grid-column: auto;
   }
 
   .projects-grid--count-3 .project-grid-item:nth-child(3) {
