@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 // How far (px) from an item's edge the orb still lights it up.
 const REACH = 30;
@@ -13,7 +13,34 @@ const FADE_OUT = 0.14;
 const HUE_START = 185;
 const HUE_SPAN = 115;
 
+const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
+
 const smoothstep = t => t * t * (3 - 2 * t);
+
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' && Boolean(window.matchMedia) && window.matchMedia(REDUCED_MOTION).matches;
+
+// Tracks the visitor's motion preference live, so the effect switches off (and the
+// stylesheet gives the cursor back) if it changes while the page is open.
+function useReducedMotion() {
+  const [reduced, setReduced] = useState(prefersReducedMotion);
+
+  useEffect(() => {
+    if (!window.matchMedia) return undefined;
+    const query = window.matchMedia(REDUCED_MOTION);
+    const update = () => setReduced(query.matches);
+    update();
+    // Safari before 14 only has the older addListener API.
+    if (query.addEventListener) query.addEventListener('change', update);
+    else query.addListener(update);
+    return () => {
+      if (query.removeEventListener) query.removeEventListener('change', update);
+      else query.removeListener(update);
+    };
+  }, []);
+
+  return reduced;
+}
 
 /**
  * Makes a small orb, with a short trail, follow the pointer inside the returned
@@ -26,16 +53,16 @@ const smoothstep = t => t * t * (3 - 2 * t);
  *                  (0..1) as a CSS custom property.
  *
  * The zone itself gets --glow-hue (deg), --glow (0..1 visibility) and the class
- * is-active while the orb is showing. Does nothing when the visitor prefers
+ * is-active while the orb is showing. Does nothing while the visitor prefers
  * reduced motion.
  */
 export default function usePointerGlow(itemSelector, trailSelector) {
   const zoneRef = useRef(null);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     const zone = zoneRef.current;
-    if (!zone || !window.matchMedia || !window.requestAnimationFrame) return undefined;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    if (!zone || reducedMotion || !window.requestAnimationFrame) return undefined;
 
     const trail = Array.from(zone.querySelectorAll(trailSelector)).map(el => ({ el, x: 0, y: 0 }));
     if (!trail.length) return undefined;
@@ -45,6 +72,9 @@ export default function usePointerGlow(itemSelector, trailSelector) {
     let inside = false;
     let strength = 0;
     const target = { x: 0, y: 0 };
+    // Last pointer position in the viewport, kept so the orb can be re-placed when
+    // the page scrolls under a pointer that has not moved.
+    const pointer = { x: 0, y: 0 };
 
     // Item boxes relative to the zone, so they stay valid while the page scrolls.
     const measure = () => {
@@ -117,8 +147,10 @@ export default function usePointerGlow(itemSelector, trailSelector) {
 
     const follow = event => {
       const rect = zone.getBoundingClientRect();
-      target.x = event.clientX - rect.left;
-      target.y = event.clientY - rect.top;
+      pointer.x = event.clientX;
+      pointer.y = event.clientY;
+      target.x = pointer.x - rect.left;
+      target.y = pointer.y - rect.top;
       if (!inside) {
         inside = true;
         measure();
@@ -139,6 +171,23 @@ export default function usePointerGlow(itemSelector, trailSelector) {
       schedule();
     };
 
+    // Scrolling moves the zone under a still pointer without any pointer event.
+    // The orb stands in for the cursor, so keep it on the pointer, or switch it
+    // off once the zone has scrolled out from under it.
+    const handleScroll = () => {
+      if (!inside) return;
+      const rect = zone.getBoundingClientRect();
+      const x = pointer.x - rect.left;
+      const y = pointer.y - rect.top;
+      if (x < 0 || y < 0 || x > rect.width || y > rect.height) {
+        leave();
+        return;
+      }
+      target.x = x;
+      target.y = y;
+      schedule();
+    };
+
     zone.classList.add('is-interactive');
     zone.addEventListener('pointerenter', follow);
     zone.addEventListener('pointermove', follow);
@@ -146,19 +195,23 @@ export default function usePointerGlow(itemSelector, trailSelector) {
     zone.addEventListener('pointerleave', leave);
     zone.addEventListener('pointercancel', leave);
     window.addEventListener('resize', measure);
+    // Capture phase, so scrolling inside any ancestor container is seen too.
+    window.addEventListener('scroll', handleScroll, { passive: true, capture: true });
 
     return () => {
       window.cancelAnimationFrame(frame);
       zone.classList.remove('is-interactive', 'is-active');
+      zone.style.setProperty('--glow', '0');
       zone.removeEventListener('pointerenter', follow);
       zone.removeEventListener('pointermove', follow);
       zone.removeEventListener('pointerdown', follow);
       zone.removeEventListener('pointerleave', leave);
       zone.removeEventListener('pointercancel', leave);
       window.removeEventListener('resize', measure);
+      window.removeEventListener('scroll', handleScroll, { capture: true });
       clearItems();
     };
-  }, [itemSelector, trailSelector]);
+  }, [itemSelector, trailSelector, reducedMotion]);
 
   return zoneRef;
 }

@@ -12,13 +12,15 @@
 </body>
 <footer>
     <script>
+        // Apply a saved light theme before the app loads. Same rule as src/theme.js:
+        // the 'dark-mode' class selects the light palette; dark is the default.
         (function() {
-          var darkMode = localStorage.getItem('darkMode');
-          
-          if (darkMode === null || darkMode === 'true') {
-            document.documentElement.classList.add('dark-mode');
-          } else {
-            document.documentElement.classList.add('light-mode');
+          try {
+            if (localStorage.getItem('darkMode') === 'false') {
+              document.documentElement.classList.add('dark-mode');
+            }
+          } catch (error) {
+            // Storage is blocked: keep the default theme.
           }
         })();
       </script>

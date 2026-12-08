@@ -49,12 +49,22 @@
 /* Dark Mode Toggle Styles */
 .dark-mode-toggle {
   position: relative;
+  /* It is a <button>: clear the browser's button look. */
+  border: 0;
+  padding: 0;
+  font: inherit;
   width: 4em;
   height: 2em;
   background-color: #333;
   border-radius: 1em;
   cursor: pointer;
   transition: background-color 0.3s ease;
+}
+
+.dark-mode-toggle:focus-visible,
+.card-container:focus-visible {
+  outline: 3px solid var(--accent-primary);
+  outline-offset: 3px;
 }
 
 .dark-mode-toggle::after {
@@ -860,10 +870,13 @@ body, html {
   user-select: none;
 }
 
-/* The orb replaces the cursor. Only once the script is running, so the cursor
-   is never hidden without the orb there to stand in for it. */
-.skills-zone.is-interactive {
-  cursor: none;
+/* The orb replaces the cursor. Only once the script is running and only while
+   motion is allowed (the orb is hidden under reduced motion, see below), so the
+   cursor is never hidden without the orb there to stand in for it. */
+@media (prefers-reduced-motion: no-preference) {
+  .skills-zone.is-interactive {
+    cursor: none;
+  }
 }
 
 .dark-mode .skills-zone {
