@@ -15,6 +15,7 @@ import {
   SiTensorflow,
   SiTerraform,
 } from 'react-icons/si';
+import usePointerGlow from '../hooks/usePointerGlow';
 
 const coreSkills = [
   { name: 'Python', Icon: SiPython },
@@ -59,6 +60,9 @@ const tools = [
 ];
 
 function AboutSection() {
+  // A small plasma orb follows the pointer around the pill rows and lights up the pills it touches.
+  const skillsZoneRef = usePointerGlow('.focus-area-pill', '.plasma-blob');
+
   return (
     <section id="about" className="container mt-5">
       <h3 className="centered-heading scroll-fade">Technical Skills</h3>
@@ -69,15 +73,23 @@ function AboutSection() {
           </div>
         ))}
       </div>
-      <div className="focus-area-list scroll-fade">
-        {focusAreas.map(area => (
-          <span className="focus-area-pill" key={area}>{area}</span>
-        ))}
-      </div>
-      <div className="focus-area-list focus-area-list--tools scroll-fade" aria-label="Tools">
-        {tools.map(tool => (
-          <span className="focus-area-pill" key={tool}>{tool}</span>
-        ))}
+      <div className="skills-zone" ref={skillsZoneRef}>
+        <span className="plasma" aria-hidden="true">
+          <span className="plasma-blob" />
+          <span className="plasma-blob" />
+          <span className="plasma-blob" />
+          <span className="plasma-blob" />
+        </span>
+        <div className="focus-area-list scroll-fade">
+          {focusAreas.map(area => (
+            <span className="focus-area-pill" key={area}>{area}</span>
+          ))}
+        </div>
+        <div className="focus-area-list focus-area-list--tools scroll-fade" aria-label="Tools">
+          {tools.map(tool => (
+            <span className="focus-area-pill" key={tool}>{tool}</span>
+          ))}
+        </div>
       </div>
 
       <h3 className="publications-heading scroll-fade">Publications</h3>

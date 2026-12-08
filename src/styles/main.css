@@ -838,6 +838,168 @@ body, html {
   padding: 0.45rem 0.7rem;
 }
 
+/* Skills zone: a small plasma orb follows the pointer around the pill rows and
+   lights up the pills it touches. usePointerGlow moves the orb's pieces and
+   supplies --glow-hue, --glow and --near. */
+.skills-zone {
+  --glow-hue: 200;
+  --glow: 0;
+  --plasma-light: 62%;
+  --plasma-ink: 66%;
+  position: relative;
+  isolation: isolate;
+  max-width: calc(920px + 2rem);
+  /* Padding widens the playable area; the margins keep the layout unchanged. */
+  padding: 1rem 1rem 1.5rem;
+  margin: 0.5rem auto -1.5rem;
+}
+
+/* The pills are a toy here, not copy: dragging across them should not select text. */
+.skills-zone {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* The orb replaces the cursor. Only once the script is running, so the cursor
+   is never hidden without the orb there to stand in for it. */
+.skills-zone.is-interactive {
+  cursor: none;
+}
+
+.dark-mode .skills-zone {
+  --plasma-light: 52%;
+  --plasma-ink: 40%;
+}
+
+.skills-zone > .focus-area-list:not(.focus-area-list--tools) {
+  margin-top: 0;
+}
+
+.plasma {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--glow);
+}
+
+/* One piece of the orb. The head is about half a pill tall; the pieces that
+   chase it get smaller and shift in hue, which makes the tail. */
+.plasma-blob {
+  --size: 20px;
+  --hue: var(--glow-hue);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  will-change: transform;
+}
+
+.plasma-blob:nth-child(2) { --size: 16px; --hue: calc(var(--glow-hue) + 20); }
+.plasma-blob:nth-child(3) { --size: 12px; --hue: calc(var(--glow-hue) + 40); }
+.plasma-blob:nth-child(4) { --size: 8px; --hue: calc(var(--glow-hue) + 60); }
+
+.plasma-blob::before,
+.plasma-blob::after {
+  content: '';
+  position: absolute;
+  animation-play-state: paused;
+}
+
+/* Corona: uneven lobes of colour that swirl around the core. */
+.plasma-blob::before {
+  inset: -55%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    hsl(var(--hue) 100% var(--plasma-light) / 0),
+    hsl(calc(var(--hue) + 25) 100% var(--plasma-light) / 0.9) 18%,
+    hsl(calc(var(--hue) - 30) 100% var(--plasma-light) / 0.15) 40%,
+    hsl(calc(var(--hue) + 50) 100% var(--plasma-light) / 0.85) 62%,
+    hsl(var(--hue) 100% var(--plasma-light) / 0.2) 82%,
+    hsl(var(--hue) 100% var(--plasma-light) / 0)
+  );
+  filter: blur(4px);
+  animation: plasma-swirl 1.4s linear infinite;
+}
+
+/* Core: white-hot centre that wobbles and flickers. */
+.plasma-blob::after {
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fff 0 20%,
+    hsl(var(--hue) 100% 78%) 42%,
+    hsl(calc(var(--hue) + 45) 100% var(--plasma-light) / 0.75) 66%,
+    transparent 78%
+  );
+  animation:
+    plasma-wobble 0.9s ease-in-out infinite alternate,
+    plasma-flicker 0.23s steps(3, jump-none) infinite alternate;
+}
+
+/* Only the head is white-hot; the tail pieces are soft wisps of colour. */
+.plasma-blob:not(:first-child)::after {
+  background: radial-gradient(
+    circle,
+    hsl(var(--hue) 100% 84% / 0.9) 0 22%,
+    hsl(calc(var(--hue) + 30) 100% var(--plasma-light) / 0.6) 58%,
+    transparent 78%
+  );
+}
+
+.plasma-blob:nth-child(even)::before {
+  animation-direction: reverse;
+  animation-duration: 1.9s;
+}
+
+.plasma-blob:nth-child(2)::after { animation-delay: -0.3s, -0.05s; }
+.plasma-blob:nth-child(3)::after { animation-delay: -0.55s, -0.11s; }
+.plasma-blob:nth-child(4)::after { animation-delay: -0.75s, -0.17s; }
+
+.skills-zone.is-active .plasma-blob::before,
+.skills-zone.is-active .plasma-blob::after {
+  animation-play-state: running;
+}
+
+@keyframes plasma-swirl {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes plasma-wobble {
+  0% { transform: scale(1, 1) rotate(0deg); }
+  35% { transform: scale(1.22, 0.84) rotate(50deg); }
+  70% { transform: scale(0.86, 1.2) rotate(-35deg); }
+  100% { transform: scale(1.1, 0.94) rotate(25deg); }
+}
+
+@keyframes plasma-flicker {
+  from { opacity: 1; }
+  to { opacity: 0.78; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plasma {
+    display: none;
+  }
+}
+
+/* --near runs from 0 (orb far away) to 1 (orb touching the pill). */
+.skills-zone.is-interactive .focus-area-pill {
+  border-color: color-mix(
+    in srgb,
+    var(--accent-primary),
+    hsl(var(--glow-hue) 95% var(--plasma-ink)) calc(var(--near, 0) * 100%)
+  );
+  background-color: hsl(var(--glow-hue) 95% 60% / calc(var(--near, 0) * 0.12));
+  box-shadow:
+    0 0 calc(var(--near, 0) * 12px) hsl(var(--glow-hue) 100% 62% / calc(var(--near, 0) * 0.5)),
+    inset 0 0 calc(var(--near, 0) * 8px) hsl(calc(var(--glow-hue) + 45) 100% 62% / calc(var(--near, 0) * 0.3));
+}
+
 /* Centered Heading Style */
 .centered-heading {
   text-align: center;

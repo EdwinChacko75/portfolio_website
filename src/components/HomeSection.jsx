@@ -5,12 +5,9 @@ import faceImage from '../assets/headshot.png'; // Import your face image
 // import below, and uncomment the Resume link in the social links.
 // import resumepdf from '../assets/edwin_chacko_ml.pdf';
 import { FaGithub, FaLinkedin, FaAt } from 'react-icons/fa'; // Import icons
-import { SiAmazonaws, SiDatabricks, SiMicrosoftazure } from 'react-icons/si';
+import { SiAmazonaws, SiDatabricks, SiDbt, SiMicrosoftazure, SiPostgresql, SiTerraform } from 'react-icons/si';
 import torchLogo from '../assets/torch.png'; 
-import cLogo from '../assets/C.png'; 
 import tfLogo from '../assets/tf.png'; 
-import reactLogo from '../assets/react.png'; 
-import npLogo from '../assets/np.png';
 import pythonLogo from '../assets/python.png'; 
 
 
@@ -24,11 +21,12 @@ function HomeSection() {
           
           <div className="solar-system">
             <img src={faceImage} alt="Edwin Chacko" className="profile-image" />
-            <img src={reactLogo} alt="React" className="orbit-logo orbit-2" />
-            <img src={cLogo} alt="C" className="orbit-logo orbit-3" />
+            {/* The orbit shows the first nine skills from the Technical Skills grid. */}
+            <SiPostgresql aria-label="SQL" className="orbit-logo orbit-2" style={{ color: '#4169E1' }} />
+            <SiDbt aria-label="dbt" className="orbit-logo orbit-3" style={{ color: '#FF694B' }} />
             <SiMicrosoftazure aria-label="Azure" className="orbit-logo orbit-5" style={{ color: '#0078D4' }} />
             <img src={tfLogo} alt="tensorflow" className="orbit-logo orbit-6" />
-            <img src={npLogo} alt="NumPy" className="orbit-logo orbit-7" />
+            <SiTerraform aria-label="Terraform" className="orbit-logo orbit-7" style={{ color: '#844FBA' }} />
             <img src={torchLogo} alt="pytorch" className="orbit-logo orbit-8" />
             <img src={pythonLogo} alt="python" className="orbit-logo orbit-10" />
             <SiAmazonaws aria-label="AWS" className="orbit-logo orbit-12" style={{ color: '#FF9900' }} />
