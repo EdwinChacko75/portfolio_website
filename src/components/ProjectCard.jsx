@@ -53,13 +53,6 @@ function ProjectCard({ project }) {
                 <FaLink /> {project.live_label || 'Live Demo'}
               </a>
             )}
-            {project.coming_soon && (
-              <span className="project-btn">
-               Demo and Github Coming Soon!
-              </span>
-            )
-            }
-
           </div>
         </div>
       </div>
