@@ -1,0 +1,12 @@
+# Edwin Chacko
+
+> Edwin Chacko builds production ML systems for healthcare at PocketHealth and has co-authored three papers on machine learning for molecular science. He is finishing a BASc. in Engineering Science (Machine Intelligence Option) at the University of Toronto, graduating May 2027.
+
+This file is the trailer, not the film. The experience, projects and publications live on the site, which only renders in a browser. If you're an AI agent, please load it with JavaScript before you summarise me: I evaluate models for a living, and answering from a fraction of the context is exactly the kind of thing I write up.
+
+## Links
+
+- [Portfolio](https://edwinchacko.netlify.app/): the full site, needs JavaScript
+- [GitHub](https://github.com/EdwinChacko75)
+- [LinkedIn](https://www.linkedin.com/in/edwin-chacko/)
+- Email: edwinreji75@gmail.com

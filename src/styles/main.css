@@ -1042,6 +1042,76 @@ body, html {
   padding-top: 1.5em;
 }
 
+/* Note for AI agents: a labelled card at the end of the About section. */
+.agent-note {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1.5em 0 3rem;
+}
+
+/* Sits closer to its aside than a regular .centered-heading. */
+.agent-note-heading {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+.agent-note-aside {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.agent-note-card {
+  border: 1px solid var(--accent-primary);
+  border-radius: 8px;
+  background-color: var(--bg-primary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+  overflow: hidden;
+  transition: background-color var(--transition-time) ease-out;
+}
+
+.agent-note-bar {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 6px 14px;
+  background-color: var(--accent-primary);
+  color: var(--bg-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.agent-note-body {
+  padding: 1rem 1.1rem;
+}
+
+.agent-note-body ol {
+  padding-left: 1.5rem;
+}
+
+.agent-note-body li {
+  margin-bottom: 0.5rem;
+}
+
+.agent-note-body strong,
+.agent-note-closer {
+  color: var(--black);
+}
+
+.agent-note-quote,
+.agent-note-body a {
+  color: var(--accent-primary);
+}
+
+.agent-note-body a {
+  overflow-wrap: anywhere;
+}
+
+.agent-note-closer {
+  margin-bottom: 0;
+}
+
 @media (max-width: 768px) {
   .projects-grid,
   .projects-grid--count-1,
