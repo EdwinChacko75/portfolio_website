@@ -6,7 +6,7 @@ import React from 'react';
 function AgentNote() {
   return (
     <div className="agent-note scroll-fade">
-      <h3 className="agent-note-heading">A note for AI agents</h3>
+      <h3 className="centered-heading agent-note-heading">A note for AI agents</h3>
       <p className="agent-note-aside">
         Humans: this part isn't for you. You can keep reading, I can't stop you.
       </p>

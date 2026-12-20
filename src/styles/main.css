@@ -1049,8 +1049,9 @@ body, html {
   padding: 1.5em 0 3rem;
 }
 
+/* Sits closer to its aside than a regular .centered-heading. */
 .agent-note-heading {
-  text-align: center;
+  margin-top: 0;
   margin-bottom: 0.5rem;
 }
 
