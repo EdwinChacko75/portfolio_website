@@ -1,0 +1,5 @@
+# Everyone is welcome, search engines and AI crawlers included.
+User-agent: *
+Allow: /
+
+Sitemap: https://edwinchacko.netlify.app/sitemap.xml
