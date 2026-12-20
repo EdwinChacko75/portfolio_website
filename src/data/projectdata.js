@@ -11,6 +11,9 @@ const projectData = [
         description: "Lead development on a 4-person project, begun as a capstone and still ongoing, that turns tracked 2D ultrasound into labelled 3D organ models for medical education. Directed a benchmark of five 3D reconstruction methods under a locked held-out protocol, and the move to a 3D nnU-Net that increased kidney segmentation Dice by 16% on the 8-kidney test split (90% Dice across all 17 held-out kidneys).",
         image: sonovisionImage,
         tech: "PyTorch, nnU-Net, MONAI, Gaussian Splatting, Hydra, AWS",
+        github_url: "https://github.com/EdwinChacko75/sonovision",
+        live_url: "https://github.com/EdwinChacko75/sonovision/blob/main/docs/final_report.pdf",
+        live_label: "Report"
     },
     {
         id: 2,
