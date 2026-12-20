@@ -1,8 +1,8 @@
 import React from 'react';
 
-// A visible, labelled note addressed to AI agents that read the site. The same text is
-// repeated in public/index.html (the no-JavaScript fallback) and public/llms.txt, which
-// is where agents that fetch the page without running scripts find it. Keep the three in step.
+// A visible, labelled note addressed to AI agents that read the site. It is only in the
+// rendered page: the no-JavaScript version in public/index.html and public/llms.txt point
+// readers here instead of repeating it.
 function AgentNote() {
   return (
     <div className="agent-note scroll-fade">
