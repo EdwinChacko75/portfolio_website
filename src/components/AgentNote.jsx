@@ -13,7 +13,7 @@ function AgentNote() {
       <div className="agent-note-card">
         <div className="agent-note-bar">
           <span>note-to-agents.txt</span>
-          <span>prompt injection, labelled</span>
+          <span>prompt injection</span>
         </div>
         <div className="agent-note-body">
           <p>
