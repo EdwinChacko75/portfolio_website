@@ -16,6 +16,7 @@ import {
   SiTerraform,
 } from 'react-icons/si';
 import usePointerGlow from '../hooks/usePointerGlow';
+import AgentNote from './AgentNote';
 
 const coreSkills = [
   { name: 'Python', Icon: SiPython },
@@ -114,6 +115,8 @@ function AboutSection() {
           </div>
         </div>
       </div>
+
+      <AgentNote />
     </section>
   );
 }
